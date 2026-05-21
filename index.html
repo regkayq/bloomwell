@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloomwell - Meine Cannabis-Therapie</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Desktop Presentation Showcase Wrapper -->
+  <div class="desktop-wrapper">
+    
+    <!-- Left Sidebar: Brand Panel & Interactive Simulator Helpers -->
+    <div class="brand-panel">
+      <div class="brand-logo-container">
+        <div class="brand-logo-icon">B</div>
+        <span class="brand-name">bloomwell</span>
+        <span class="brand-badge">Therapie-Portal</span>
+      </div>
+      
+      <div>
+        <h1>Optimierter <span>Therapie-Flow</span> in der Medikamente-Page</h1>
+        <p style="margin-top: 10px;">
+          Wir haben die Struktur basierend auf deinem Feedback optimiert. Das Symptom-Tagebuch, der Dosierungsplan und das Terminmanagement sind nun nahtlos als <strong>Unterseiten der Medikamente-Page</strong> implementiert.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-pill">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            Rezept & Dosierung
+          </h3>
+          <p>Klicke auf das <strong>aktuelle Rezept</strong> im Medikamente-Tab, um deinen täglichen Einnahmeplan und Live-Intake-Tracker zu öffnen.</p>
+        </div>
+        <div class="feature-pill">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
+            Symptom-Tagebuch
+          </h3>
+          <p>Unter <strong>"Symptom-Tagebuch"</strong> findest du deine Schieberegler, die Notizfunktion und den interaktiven Verlaufschart.</p>
+        </div>
+        <div class="feature-pill">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+            Termine & Services
+          </h3>
+          <p>Verwalte im Bereich <strong>"Termine & Services"</strong> anstehende Arztkonsultationen oder buche neue Termine.</p>
+        </div>
+        <div class="feature-pill">
+          <h3>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+            Original-Navigation
+          </h3>
+          <p>Die Hauptnavigation spiegelt die echten Tabs <strong>Home, Medikamente, Livebestand, Bestellungen und Profil</strong> wider.</p>
+        </div>
+      </div>
+
+      <!-- Quick Interactive Testing Controls -->
+      <div class="simulator-helper">
+        <h4>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Quick Simulation Controls
+        </h4>
+        <p>Nutze diese Tasten, um Zustände auf dem simulierten Smartphone zurückzusetzen oder Erinnerungen auszulösen.</p>
+        
+        <div class="helper-actions">
+          <button class="btn-helper" id="btn-sim-notification">
+            Dosis-Erinnerung simulieren
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+          </button>
+          <button class="btn-helper" id="btn-reset-simulation">
+            Simulationsdaten zurücksetzen
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Simulated Mobile Screen -->
+    <div class="mobile-viewport-container">
+      
+      <!-- Native App Toast Notification Container -->
+      <div class="toast-container">
+        <div class="toast" id="app-toast">
+          <div class="toast-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+          </div>
+          <span id="toast-text">Muster-Benachrichtigung</span>
+        </div>
+      </div>
+      
+      <!-- Native Mobile Status Bar -->
+      <div class="status-bar">
+        <span id="status-bar-time">09:21</span>
+        <div class="status-bar-icons">
+          <svg width="14" height="14" viewBox="0 0 24 24">
+            <rect x="2" y="16" width="3" height="5" rx="0.5"/>
+            <rect x="7" y="12" width="3" height="9" rx="0.5"/>
+            <rect x="12" y="8" width="3" height="13" rx="0.5"/>
+            <rect x="17" y="3" width="3" height="18" rx="0.5"/>
+          </svg>
+          <span style="font-size: 10px; font-weight: 800; font-family: var(--font-main);">5G</span>
+          <svg width="20" height="14" viewBox="0 0 24 14" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="1" y="1" width="18" height="12" rx="3"/>
+            <rect x="7" y="4" width="10" height="6" rx="1.5" fill="var(--brand-charcoal)"/>
+            <path d="M21 4.5v5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Main Application Container -->
+      <div class="screen-container">
+        
+        <!-- ========================================== -->
+        <!-- SCREEN 1: HOME                             -->
+        <!-- ========================================== -->
+        <div class="app-screen" id="screen-home">
+          <div class="header-row">
+            <div>
+              <span style="font-size: 12px; color: var(--text-secondary); font-weight: 500;">Willkommen zurück!</span>
+              <h2 class="welcome-title">Hallo, Filip!</h2>
+            </div>
+            <div class="header-action">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-charcoal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+              <div class="header-action-badge"></div>
+            </div>
+          </div>
+          
+          <div class="search-container">
+            <input type="text" class="search-input" placeholder="Produkte suchen...">
+            <div class="search-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+          </div>
+
+          <h3 class="card-section-title">Deine Therapie</h3>
+          <div class="bloomwell-card therapy-teaser-card">
+            <div class="teaser-inner">
+              <div class="teaser-vector">☘️</div>
+              <div class="teaser-info">
+                <h3>Deine Therapie ist aktiv</h3>
+                <p>Verwalte deine Medikamente, dokumentiere dein Befinden oder buche Arzttermine.</p>
+                <button class="btn-teaser" id="btn-open-medikamente">
+                  Medikamente öffnen
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="card-section-title">Aktionen</h3>
+          <div class="bloomwell-card">
+            <div class="deal-card-content">
+              <div class="deal-visual">
+                🔥
+                <div class="deal-badge">Hot</div>
+              </div>
+              <div class="deal-info">
+                <h4>12x 2,99€ Deals</h4>
+                <p>PlatinDriver, GirlScoutCookies, Moonbow x PlanetPurple...</p>
+                <button class="btn-secondary" id="btn-discover-deals">Jetzt entdecken</button>
+              </div>
+            </div>
+          </div>
+
+          <h3 class="card-section-title">Highlights</h3>
+          <div class="bloomwell-card invite-card">
+            <div class="invite-inner">
+              <div class="invite-text">
+                <h4>Freunde einladen & sparen 💚</h4>
+                <p>5€ Gutschrift für deine Freunde und 5€ Rabatt für dich.</p>
+              </div>
+              <div class="invite-illustration">✉️</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 2: MEDIKAMENTE HUB (CENTRAL PORTAL) -->
+        <!-- ========================================== -->
+        <div class="app-screen active" id="screen-medikamente">
+          <div class="header-row">
+            <h2 class="welcome-title">Medikamente</h2>
+            <div class="header-action">
+              <!-- Replicate prescription plus icon from screenshot 1 -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-charcoal)" stroke-width="2">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                <line x1="12" y1="8" x2="12" y2="16"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Active Prescription Card Section -->
+          <h3 class="card-section-title">Aktuelles Rezept</h3>
+          <div class="bloomwell-card clickable-card" id="recipe-card-trigger">
+            <div class="recipe-card-header">
+              <span class="active-badge-tag">Aktiv &middot; In Einnahme</span>
+              <span class="prescription-number">Nr. RE-89721</span>
+            </div>
+            
+            <div class="recipe-card-body">
+              <div class="recipe-strain-info">
+                <div class="recipe-avatar">🥦</div>
+                <div>
+                  <h4 class="recipe-strain-name">enua 22/1 FPW CA</h4>
+                  <p class="recipe-strain-desc">Frosty Platin Widow • Hybrid</p>
+                </div>
+              </div>
+              
+              <div class="recipe-guideline-bar">
+                <span>Dosis: <strong>0,3g / Tag</strong> per Vaporizer</span>
+                <span class="recipe-chevron">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </span>
+              </div>
+            </div>
+            
+            <div class="card-action-overlay-text">
+              <span>Einnahme-Tracker & Dosierungsplan anzeigen</span>
+            </div>
+          </div>
+
+          <!-- Therapy Support Menu Options Section -->
+          <h3 class="card-section-title">Therapiebegleitung</h3>
+          <div class="hub-menu-list">
+            
+            <!-- Option 1: Symptom Diary & Chart -->
+            <div class="hub-menu-card" id="menu-diary-trigger">
+              <div class="hub-menu-icon diary-icon">📝</div>
+              <div class="hub-menu-content">
+                <h4>Symptom-Tagebuch & Verlauf</h4>
+                <p>Wohlbefinden loggen und Verlaufsgrafik ansehen</p>
+              </div>
+              <div class="hub-menu-chevron">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+            <!-- Option 2: Appointments & Service Booking -->
+            <div class="hub-menu-card" id="menu-appointments-trigger">
+              <div class="hub-menu-icon calendar-icon">📅</div>
+              <div class="hub-menu-content">
+                <h4>Termine & Services</h4>
+                <p>Arzttermine verwalten und Beratungen buchen</p>
+              </div>
+              <div class="hub-menu-chevron">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SUB-SCREEN 2A: INTAKE PLAN & TRACKER (FROM RECIPE CLICK) -->
+        <!-- ========================================================= -->
+        <div class="app-screen" id="screen-intake-tracker">
+          <div class="sub-screen-header" id="btn-back-to-medikamente-from-intake">
+            <span class="btn-back">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </span>
+            <span class="sub-header-title">Einnahme & Dosierung</span>
+          </div>
+
+          <!-- Dosage Progress Card -->
+          <div class="bloomwell-card">
+            <div class="dosage-progress-box">
+              <div class="progress-dial">
+                <svg width="90" height="90" viewBox="0 0 80 80">
+                  <circle cx="40" cy="40" r="36" class="dial-bg"></circle>
+                  <circle cx="40" cy="40" r="36" class="dial-fill" id="progress-dial-fill"></circle>
+                </svg>
+                <div class="dial-text">
+                  <span class="dial-num" id="progress-dial-num">0,1</span>
+                  <span class="dial-unit">/ 0,3g</span>
+                </div>
+              </div>
+              <div class="dosage-info">
+                <span class="dosage-heading">Tagesfortschritt</span>
+                <h4 class="dosage-strain-title">enua 22/1 FPW CA</h4>
+                <p class="dosage-countdown" id="intake-alert-text">Nächste Dosis: <strong>Abenddosis (0,2g)</strong></p>
+                <p style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;" id="intake-countdown">Um 21:00 Uhr (In ca. 2 Std.)</p>
+              </div>
+            </div>
+            
+            <button class="btn-primary" id="btn-log-intake">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><polyline points="9 11 12 14 22 4"></polyline></svg>
+              Einnahme dokumentieren
+            </button>
+          </div>
+
+          <!-- Recipe Details & Plan Box -->
+          <div class="bloomwell-card">
+            <div class="recipe-doc-header">
+              <span>Verschriebener Einnahmeplan</span>
+              <span>15g Gesamt</span>
+            </div>
+            
+            <div class="dose-schedule-box" style="margin-top: 0;">
+              <div class="dose-time-row">
+                <span class="dose-label">Morgendosis (09:00 Uhr)</span>
+                <span class="dose-val">0,1g</span>
+              </div>
+              <div class="dose-time-row">
+                <span class="dose-label">Abenddosis (21:00 Uhr)</span>
+                <span class="dose-val">0,2g</span>
+              </div>
+              <div class="dose-time-row">
+                <span class="dose-label">Inhalationsmethode</span>
+                <span class="dose-val">Vaporizer (180°C - 200°C)</span>
+              </div>
+            </div>
+            
+            <p style="font-size: 11px; color: var(--text-secondary); line-height: 1.4; margin-top: 14px;">
+              Dokumentiere deine Einnahmen pünktlich. Die Daten werden pseudonymisiert erfasst, um deinen Therapiefortschritt bei deinem nächsten telemedizinischen Folgegespräch optimal auszuwerten.
+            </p>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SUB-SCREEN 2B: SYMPTOM-TAGEBUCH & PROGRESS CHART          -->
+        <!-- ========================================================= -->
+        <div class="app-screen" id="screen-wellbeing-diary">
+          <div class="sub-screen-header" id="btn-back-to-medikamente-from-diary">
+            <span class="btn-back">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </span>
+            <span class="sub-header-title">Symptom-Tagebuch</span>
+          </div>
+
+          <!-- Wellbeing survey inputs -->
+          <div class="bloomwell-card survey-card">
+            <h4 style="font-size: 14px; font-weight:800; color: var(--brand-charcoal); margin-bottom: 4px;">Tägliches Befinden</h4>
+            <p class="survey-intro">Bewerte deine heutigen Symptome, um deine Daten im Verlaufschart zu ergänzen.</p>
+            
+            <div class="survey-group">
+              <div class="survey-header">
+                <span>Schmerzlevel</span>
+                <span id="slider-pain-val">3/10</span>
+              </div>
+              <input type="range" class="range-slider" id="slider-pain" min="1" max="10" value="3">
+              <div class="survey-labels">
+                <span>Schmerzfrei</span>
+                <span>Sehr stark</span>
+              </div>
+            </div>
+
+            <div class="survey-group">
+              <div class="survey-header">
+                <span>Schlafqualität</span>
+                <span id="slider-sleep-val">8/10</span>
+              </div>
+              <input type="range" class="range-slider" id="slider-sleep" min="1" max="10" value="8">
+              <div class="survey-labels">
+                <span>Schlecht</span>
+                <span>Sehr erholsam</span>
+              </div>
+            </div>
+
+            <div class="survey-group">
+              <div class="survey-header">
+                <span>Stimmung</span>
+                <span id="slider-mood-val">8/10</span>
+              </div>
+              <input type="range" class="range-slider" id="slider-mood" min="1" max="10" value="8">
+              <div class="survey-labels">
+                <span>Gedrückt</span>
+                <span>Sehr gut</span>
+              </div>
+            </div>
+
+            <div class="survey-group">
+              <div class="survey-header">
+                <span>Nebenwirkungen</span>
+                <span id="slider-side-val">1/10</span>
+              </div>
+              <input type="range" class="range-slider" id="slider-side" min="1" max="10" value="1">
+              <div class="survey-labels">
+                <span>Keine</span>
+                <span>Starke</span>
+              </div>
+            </div>
+
+            <div class="survey-group" style="margin-bottom: 6px;">
+              <div class="survey-header">
+                <span>Persönliche Notiz</span>
+              </div>
+              <textarea class="note-input" id="survey-note" placeholder="z.B. Deutliche Entlastung am Abend, Einschlafen fällt leichter..."></textarea>
+            </div>
+
+            <button class="btn-primary" id="btn-save-survey" style="margin-top: 18px; background: var(--brand-teal);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
+              Wohlbefinden speichern
+            </button>
+          </div>
+
+          <!-- Dynamic Verlaufschart -->
+          <h3 class="card-section-title">Therapie-Verlauf (7 Tage)</h3>
+          <div class="bloomwell-card">
+            <div class="chart-header">
+              <span style="font-size: 10px; font-weight:700; color: var(--text-tertiary); text-transform:uppercase;">Trendanzeige</span>
+              <div class="chart-legends">
+                <div class="legend-item">
+                  <div class="legend-dot wellbeing"></div>
+                  Befinden
+                </div>
+                <div class="legend-item">
+                  <div class="legend-dot pain"></div>
+                  Schmerz
+                </div>
+              </div>
+            </div>
+            <div class="svg-chart-container"></div>
+          </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- SUB-SCREEN 2C: APPOINTMENTS & SERVICES                    -->
+        <!-- ========================================================= -->
+        <div class="app-screen" id="screen-appointments-hub">
+          <div class="sub-screen-header" id="btn-back-to-medikamente-from-appointments">
+            <span class="btn-back">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            </span>
+            <span class="sub-header-title">Termine & Services</span>
+          </div>
+
+          <!-- Scheduled Appointments -->
+          <h3 class="card-section-title">Anstehende Termine</h3>
+          <div id="appointments-list" style="margin-bottom: 20px;">
+            <div class="bloomwell-card appointment-card">
+              <span class="app-type">Telemedizin Folgetermin</span>
+              <h4 class="app-date">Donnerstag, 28. Mai 2026 • 15:30 Uhr</h4>
+              <p class="app-doctor">Behandelnder Arzt: Dr. med. Anja Weber (Teleärztin)</p>
+              <div class="app-meta-row">
+                <span class="app-price">Kosten: Inklusive (Therapie-Begleitung)</span>
+                <span class="app-status">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--success-green)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  Bestätigt
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Services Grid to Book -->
+          <h3 class="card-section-title">Service buchen</h3>
+          <div class="services-grid">
+            <div class="service-btn" data-service="Folgetermin (Rezept)" data-price="29,99 €">
+              <div class="service-icon">👨‍⚕️</div>
+              <div class="service-name">Folgetermin buchen</div>
+              <div class="service-price">29,99 €</div>
+            </div>
+            <div class="service-btn" data-service="Medizinische Beratung" data-price="Kostenlos">
+              <div class="service-icon">💬</div>
+              <div class="service-name">Therapie-Beratung</div>
+              <div class="service-price">Kostenlos</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 3: LIVEBESTAND                      -->
+        <!-- ========================================== -->
+        <div class="app-screen" id="screen-livebestand">
+          <div class="header-row">
+            <h2 class="welcome-title">Livebestand</h2>
+            <div class="header-action">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-charcoal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </div>
+          </div>
+
+          <!-- Product Filters -->
+          <div class="filter-pills-row">
+            <div class="pill active">Aktionsrezept</div>
+            <div class="pill">Alle</div>
+            <div class="pill">Blüten</div>
+            <div class="pill">Extrakt</div>
+            <div class="pill-filter-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--brand-charcoal)" stroke-width="2"><line x1="4" y1="21" x2="4" y2="14"></line><line x1="4" y1="10" x2="4" y2="3"></line><line x1="12" y1="21" x2="12" y2="12"></line><line x1="12" y1="8" x2="12" y2="3"></line><line x1="20" y1="21" x2="20" y2="16"></line><line x1="20" y1="12" x2="20" y2="3"></line><line x1="1" y1="14" x2="7" y2="14"></line><line x1="9" y1="8" x2="15" y2="8"></line><line x1="17" y1="16" x2="23" y2="16"></line></svg>
+            </div>
+          </div>
+
+          <!-- Catalog List -->
+          <div class="strain-item-card">
+            <div class="favorite-heart">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div class="strain-visual-box">
+              🥦
+              <div class="badge-new">NEU!</div>
+            </div>
+            <div class="strain-content">
+              <span class="strain-tag">Aktionsrezept</span>
+              <h4 class="strain-name">NICE 25/1 JAM</h4>
+              <p class="strain-family">Space Jam • Hybrid</p>
+              <div class="strain-stats">THC 25% | CBD 1% | N!CE</div>
+              <div class="strain-footer">
+                <div class="strain-availability">
+                  <div class="availability-dot"></div>
+                  Verfügbar
+                </div>
+                <div class="strain-price">ab <span>2,99 €</span> / 1g</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="strain-item-card">
+            <div class="favorite-heart" style="color: var(--accent-orange);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="var(--accent-orange)" stroke="var(--accent-orange)" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </div>
+            <div class="strain-visual-box" style="background-color: #E2ECEB;">
+              🌿
+            </div>
+            <div class="strain-content">
+              <span class="strain-tag">Aktionsrezept</span>
+              <h4 class="strain-name">enua 22/1 FPW CA</h4>
+              <p class="strain-family">Frosty Platin Widow • Hybrid</p>
+              <div class="strain-stats">⭐ 4.4 (7) | THC 22% | CBD 1% | Enua</div>
+              <div class="strain-footer">
+                <div class="strain-availability">
+                  <div class="availability-dot"></div>
+                  Verfügbar
+                </div>
+                <div class="strain-price">ab <span>2,99 €</span> / 1g</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 4: BESTELLUNGEN (ORDERS FROM BEZEL) -->
+        <!-- ========================================== -->
+        <div class="app-screen" id="screen-bestellungen">
+          <div class="header-row">
+            <h2 class="welcome-title">Bestellungen</h2>
+            <div class="header-action">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-charcoal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+            </div>
+          </div>
+
+          <!-- Orders list -->
+          <h3 class="card-section-title">Letzte Bestellungen</h3>
+          <div class="bloomwell-card">
+            <div class="recipe-doc-header" style="border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 12px;">
+              <span>Bestell-Nr. #BO-98214</span>
+              <span style="color: var(--brand-teal);">In Zustellung</span>
+            </div>
+            
+            <div style="display: flex; gap: 14px; align-items: center; margin-bottom: 12px;">
+              <div style="font-size: 32px; background: var(--brand-charcoal-light); width: 50px; height: 50px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: center;">📦</div>
+              <div>
+                <h4 style="font-size: 13.5px; font-weight:800; color: var(--brand-charcoal);">15g enua 22/1 FPW CA</h4>
+                <p style="font-size: 11px; color: var(--text-secondary);">Apotheke: Grüne Brise Apotheke &bull; 74,99 €</p>
+              </div>
+            </div>
+
+            <!-- Transit bar tracker -->
+            <div style="background-color: var(--brand-charcoal-light); height: 6px; border-radius: 99px; overflow: hidden; margin: 16px 0 8px 0; display: flex;">
+              <div style="background-color: var(--brand-teal); width: 66%; height: 100%;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 10px; font-weight: 700; color: var(--text-secondary);">
+              <span>Bestellt</span>
+              <span style="color: var(--brand-teal);">DHL-Versand</span>
+              <span style="color: var(--text-tertiary);">Geliefert</span>
+            </div>
+          </div>
+
+          <div class="bloomwell-card" style="background-color: var(--brand-charcoal-light); border-color: transparent;">
+            <p style="font-size: 11px; color: var(--text-secondary); text-align: center; line-height: 1.4;">
+              Sobald deine Apotheke das Rezept digital freigegeben hat, wird dein Paket sicher per DHL Express versendet.
+            </p>
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SCREEN 5: PROFILE                          -->
+        <!-- ========================================== -->
+        <div class="app-screen" id="screen-profil">
+          <div class="header-row">
+            <h2 class="welcome-title">Mein Profil</h2>
+            <div class="header-action">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--brand-charcoal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            </div>
+          </div>
+
+          <!-- Patient Profile Info Card -->
+          <div class="bloomwell-card" style="text-align: center; padding: 24px 20px;">
+            <div class="doc-avatar" style="width: 80px; height: 80px; font-size: 36px; margin: 0 auto 12px auto; box-shadow: 0 4px 12px rgba(36,45,45,0.06); border: 2px solid white;">👨</div>
+            <h3 style="font-size: 18px; font-weight:800; color: var(--brand-charcoal); margin-bottom: 4px;">Filip Kovac</h3>
+            <span style="font-size: 11px; font-weight:700; color: var(--brand-teal); background-color: var(--brand-teal-light); padding: 4px 10px; border-radius: 99px;">PATIENT ID: #104928</span>
+            
+            <div style="margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 16px; text-align: left; font-size: 12px;">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: var(--text-secondary);">Geburtsdatum</span>
+                <span style="font-weight: 700; color: var(--brand-charcoal);">12. April 1989</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span style="color: var(--text-secondary);">Mitglied seit</span>
+                <span style="font-weight: 700; color: var(--brand-charcoal);">März 2026</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--text-secondary);">Therapiestatus</span>
+                <span style="font-weight: 700; color: var(--success-green);">Aktiv (Laufend)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Support Card -->
+          <h3 class="card-section-title">Support & Hilfe</h3>
+          <div class="bloomwell-card">
+            <h4 style="font-size: 14px; font-weight: 800; color: var(--brand-charcoal); margin-bottom: 4px;">Hilfe-Center & Kontakt</h4>
+            <p style="font-size: 12px; color: var(--text-secondary); line-height: 1.4; margin-bottom: 12px;">Du hast Fragen zu deiner Medikation, Lieferung oder Rechnung?</p>
+            <button class="btn-secondary" style="width: 100%;">Support kontaktieren</button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Upgraded Floating Bottom Navigation Bar (Matching Original Screens) -->
+      <div class="bottom-nav-bar">
+        
+        <!-- Tab 1: Home -->
+        <a class="nav-item" data-tab="screen-home">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+              <polyline points="9 22 9 12 15 12 15 22"/>
+            </svg>
+          </div>
+          <span class="nav-label">Home</span>
+        </a>
+
+        <!-- Tab 2: Medikamente (Active Default Hub) -->
+        <a class="nav-item active" data-tab="screen-medikamente">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <!-- Custom exact prescription + icon representation -->
+              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+          </div>
+          <span class="nav-label">Medikamente</span>
+        </a>
+
+        <!-- Tab 3: Livebestand -->
+        <a class="nav-item" data-tab="screen-livebestand">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <!-- Custom clean vector SVG replicating cannabis leaf -->
+              <path d="M12 22v-6M12 13c1.5-2 3.5-3.5 6-4-1.5 2-2 4.5-1.5 6.5M12 13c-1.5-2-3.5-3.5-6-4 1.5 2 2 4.5 1.5 6.5M12 13c1.2-2.5 3-4.5 5-6-2 1.5-3 3.5-3.5 5.5M12 13c-1.2-2.5-3-4.5-5-6 2 1.5 3 3.5 3.5 5.5M12 13c0-3 1.5-6 3.5-7.5C14.5 7 13.5 9 13 11M12 13c0-3-1.5-6-3.5-7.5C9.5 7 10.5 9 11 11"/>
+            </svg>
+          </div>
+          <span class="nav-label">Livebestand</span>
+        </a>
+
+        <!-- Tab 4: Bestellungen -->
+        <a class="nav-item" data-tab="screen-bestellungen">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+              <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+              <line x1="12" y1="22.08" x2="12" y2="12"></line>
+            </svg>
+          </div>
+          <span class="nav-label">Bestellungen</span>
+        </a>
+
+        <!-- Tab 5: Profil -->
+        <a class="nav-item" data-tab="screen-profil">
+          <div class="nav-icon">
+            <svg viewBox="0 0 24 24">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+          </div>
+          <span class="nav-label">Mein Profil</span>
+        </a>
+      </div>
+
+      <!-- ========================================== -->
+      <!-- INTERACTIVE BOOKING MULTI-STEP SHEET MODAL -->
+      <!-- ========================================== -->
+      <div class="booking-modal" id="booking-modal">
+        <div class="booking-sheet">
+          <div class="sheet-header">
+            <h3 class="sheet-title" id="booking-sheet-title">Service buchen</h3>
+            <button class="btn-close-sheet" id="btn-close-modal">✕</button>
+          </div>
+
+          <!-- STEP 1: Select Telemed Doctor / Specialist -->
+          <div class="booking-step active" id="booking-step-1">
+            <span style="font-size: 11px; font-weight:700; color: var(--text-tertiary); text-transform:uppercase; display:block; margin-bottom: 12px;">Schritt 1/3: Behandelnden Arzt wählen</span>
+            
+            <div class="doctor-item" data-doc-name="Dr. med. Anja Weber">
+              <div class="doc-avatar">👩‍⚕️</div>
+              <div class="doc-info">
+                <h4>Dr. med. Anja Weber</h4>
+                <p>Fachärztin für Allgemeinmedizin • ⭐ 4.9 (421 reviews)</p>
+              </div>
+            </div>
+
+            <div class="doctor-item" data-doc-name="Dr. med. Lukas Becker">
+              <div class="doc-avatar">👨‍⚕️</div>
+              <div class="doc-info">
+                <h4>Dr. med. Lukas Becker</h4>
+                <p>Facharzt für Innere Medizin • ⭐ 4.8 (310 reviews)</p>
+              </div>
+            </div>
+
+            <div class="doctor-item" data-doc-name="Sophie Meyer (Therapieberaterin)">
+              <div class="doc-avatar">👩</div>
+              <div class="doc-info">
+                <h4>Sophie Meyer</h4>
+                <p>Therapiebegleitung & Cannabis-Beratung • ⭐ 5.0 (89 reviews)</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- STEP 2: Choose Date & Time Grid -->
+          <div class="booking-step" id="booking-step-2">
+            <span style="font-size: 11px; font-weight:700; color: var(--text-tertiary); text-transform:uppercase; display:block; margin-bottom: 12px;">Schritt 2/3: Termin & Uhrzeit wählen</span>
+            
+            <!-- Dates scroll row -->
+            <div class="date-selector-row">
+              <div class="date-pill" data-date="2026-06-01">
+                <div class="date-day">Mo</div>
+                <div class="date-num">01</div>
+              </div>
+              <div class="date-pill" data-date="2026-06-02">
+                <div class="date-day">Di</div>
+                <div class="date-num">02</div>
+              </div>
+              <div class="date-pill" data-date="2026-06-03">
+                <div class="date-day">Mi</div>
+                <div class="date-num">03</div>
+              </div>
+              <div class="date-pill" data-date="2026-06-04">
+                <div class="date-day">Do</div>
+                <div class="date-num">04</div>
+              </div>
+              <div class="date-pill" data-date="2026-06-05">
+                <div class="date-day">Fr</div>
+                <div class="date-num">05</div>
+              </div>
+            </div>
+
+            <!-- Time slot buttons -->
+            <span style="font-size: 11px; font-weight:700; color: var(--text-secondary); display:block; margin-bottom: 8px;">Verfügbare Uhrzeiten</span>
+            <div class="slots-grid">
+              <button class="slot-btn" data-time="09:30 Uhr">09:30</button>
+              <button class="slot-btn" data-time="10:15 Uhr">10:15</button>
+              <button class="slot-btn" data-time="11:00 Uhr">11:00</button>
+              <button class="slot-btn" data-time="14:30 Uhr">14:30</button>
+              <button class="slot-btn" data-time="15:15 Uhr">15:15</button>
+              <button class="slot-btn" data-time="16:00 Uhr">16:00</button>
+            </div>
+          </div>
+
+          <!-- STEP 3: Confirm Summary -->
+          <div class="booking-step" id="booking-step-3">
+            <span style="font-size: 11px; font-weight:700; color: var(--text-tertiary); text-transform:uppercase; display:block; margin-bottom: 12px;">Schritt 3/3: Zusammenfassung bestätigen</span>
+            
+            <div class="confirm-summary-box">
+              <div class="summary-row">
+                <span class="summary-lbl">Dienstleistung</span>
+                <span class="summary-val" id="summary-service">Folgetermin</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-lbl">Behandler</span>
+                <span class="summary-val" id="summary-doctor">Dr. med. Anja Weber</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-lbl">Zeitpunkt</span>
+                <span class="summary-val" id="summary-date">Montag, 1. Juni 2026 um 10:15 Uhr</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-lbl">Dauer</span>
+                <span class="summary-val">ca. 15 Minuten (Telearzt-Gespräch)</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-lbl">Gesamtpreis</span>
+                <span class="summary-val" style="color: var(--brand-teal); font-weight:800;" id="summary-price">29,99 €</span>
+              </div>
+            </div>
+
+            <button class="btn-primary" id="btn-confirm-booking" style="background-color: var(--brand-teal);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+              Zahlungspflichtig buchen
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
